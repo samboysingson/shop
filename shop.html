@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoResponder AI | Limited Offer</title>
+    <style>
+        :root {
+            --bg: #0f172a; --card-bg: #1e293b; --text: #f8fafc;
+            --primary: #38bdf8; --secondary: #818cf8; --border: #334155;
+        }
+        [data-theme="light"] {
+            --bg: #f1f5f9; --card-bg: #ffffff; --text: #0f172a; --border: #cbd5e1;
+        }
+        body {
+            font-family: 'Inter', sans-serif; background-color: var(--bg);
+            color: var(--text); margin: 0; transition: 0.3s;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        /* Countdown Banner */
+        .timer-banner {
+            background: linear-gradient(to right, #f43f5e, #fb7185);
+            color: white; width: 100%; text-align: center;
+            padding: 10px 0; font-weight: bold; position: sticky; top: 0; z-index: 100;
+        }
+
+        .nav { width: 100%; display: flex; justify-content: flex-end; padding: 20px; box-sizing: border-box; }
+        .theme-btn { cursor: pointer; padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text); }
+
+        header { text-align: center; padding: 20px; }
+        header h1 { font-size: 3rem; margin: 0; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px; width: 90%; max-width: 1100px; margin: 40px 0;
+        }
+        .card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 20px; padding: 30px; text-align: center; transition: 0.3s;
+        }
+        .card:hover { transform: scale(1.03); border-color: var(--primary); }
+        .price { font-size: 2.5rem; font-weight: 800; margin: 15px 0; }
+        .btn { width: 100%; padding: 12px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer; background: var(--primary); color: white; }
+
+        /* Testimonials */
+        .testimonials { width: 90%; max-width: 1000px; margin-bottom: 100px; text-align: center; }
+        .testimonial-grid { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 30px; }
+        .t-card { background: var(--card-bg); padding: 20px; border-radius: 15px; width: 250px; border: 1px solid var(--border); font-style: italic; font-size: 0.9rem; }
+
+        .chat-bubble {
+            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+            background: var(--primary); border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; cursor: pointer; font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="timer-banner">
+        🔥 FLASH SALE: 50% OFF ENDS IN: <span id="timer">23:59:59</span>
+    </div>
+
+    <div class="nav">
+        <button class="theme-btn" onclick="toggleTheme()">🌓 Toggle Theme</button>
+    </div>
+
+    <header>
+        <h1>AutoResponder AI</h1>
+        <p>The #1 AI Tool for Automated Social Media Growth</p>
+    </header>
+
+    <div class="pricing-grid">
+        <div class="card">
+            <h3>Free Plan</h3>
+            <div class="price">$0</div>
+            <p>Basic AI replies for beginners.</p>
+            <button class="btn" onclick="buy('Free', 0)">Start Free</button>
+        </div>
+        <div class="card" style="border: 2px solid var(--primary)">
+            <h3>Premium Plan</h3>
+            <div class="price">$24 <span style="text-decoration: line-through; font-size: 1rem; opacity: 0.5;">$49</span></div>
+            <p>Advanced GPT-4 integration.</p>
+            <button class="btn" onclick="buy('Premium', 24)">Buy Now</button>
+        </div>
+        <div class="card">
+            <h3>Ultimate Plan</h3>
+            <div class="price">$74 <span style="text-decoration: line-through; font-size: 1rem; opacity: 0.5;">$149</span></div>
+            <p>Unlimited platforms & API.</p>
+            <button class="btn" onclick="buy('Ultimate', 74)">Get Ultimate</button>
+        </div>
+    </div>
+
+    <div class="testimonials">
+        <h2>What Our Users Say</h2>
+        <div class="testimonial-grid">
+            <div class="t-card">"This AI saved me 20 hours a week on Facebook messages!" <br><strong>- Sarah J.</strong></div>
+            <div class="t-card">"The Premium plan is a game changer for my online shop." <br><strong>- Mike D.</strong></div>
+            <div class="t-card">"Setup took 2 minutes. Highly recommend for entrepreneurs." <br><strong>- Elena R.</strong></div>
+        </div>
+    </div>
+
+    <div class="chat-bubble" onclick="alert('AI Bot: Hello! This is an example of a live chat response. How can I help you today?')">💬</div>
+
+    <script>
+        function toggleTheme() {
+            document.body.setAttribute('data-theme', document.body.getAttribute('data-theme') === 'light' ? '' : 'light');
+        }
+
+        function buy(plan, price) {
+            alert(`🛒 EXAMPLE SHOP NOTIFICATION\n\nYou chose the ${plan} Plan ($${price}).\n\nThis is a demonstration only. No real purchase was made!`);
+        }
+
+        // Countdown Timer Logic
+        let time = 86400; // 24 hours in seconds
+        setInterval(() => {
+            time--;
+            let h = Math.floor(time / 3600);
+            let m = Math.floor((time % 3600) / 60);
+            let s = time % 60;
+            document.getElementById('timer').innerText = 
+                `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }, 1000);
+    </script>
+</body>
+</html>
